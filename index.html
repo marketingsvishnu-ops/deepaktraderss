@@ -1,466 +1,464 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deepak Trading Company</title>
+<title>Habibi247</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+:root{
+  --habibi-burgundy:#830010;
+  --habibi-burgundy-dark:#5f000b;
+  --habibi-border:#dedede;
+  --habibi-page:#f4f4f4;
+  --habibi-text:#292929;
 }
 
-body {
-    background: #fff;
-    color: #333;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
 
-.topbar {
-    background: #292929;
-    color: white;
-    padding: 12px 8%;
-    text-align: right;
-    font-size: 14px;
+body{
+  background:var(--habibi-page);
+  color:var(--habibi-text);
 }
 
-.header {
-    padding: 22px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    border-bottom: 3px solid #d69a36;
+.container{
+  display:flex;
+  flex-direction:row-reverse;
+  min-height:100vh;
 }
 
-.logo {
-    color: #a66c19;
-    font-size: 29px;
-    font-weight: bold;
+.demo{
+  width:70%;
+  background:#111;
+  position:relative;
 }
 
-.logo small {
-    display: block;
-    font-size: 12px;
-    color: #555;
-    letter-spacing: 3px;
-    margin-top: 5px;
+iframe{
+  width:100%;
+  height:100vh;
+  border:none;
 }
 
-nav a {
-    text-decoration: none;
-    color: #333;
-    padding: 12px 15px;
-    font-size: 14px;
-    font-weight: bold;
+.right{
+  width:30%;
+  padding:30px 22px;
+  background:linear-gradient(180deg,#fff,#eeece8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
 }
 
-nav a:hover,
-nav a.active {
-    background: #bd8229;
-    color: white;
+.box{
+  width:100%;
+  background:#fff;
+  border:1px solid var(--habibi-border);
+  border-radius:8px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 8px 28px rgba(48,46,42,.12);
 }
 
-.banner {
-    min-height: 340px;
-    background: linear-gradient(90deg, #593a17, #bb873e, #e6c58d);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    padding: 50px 20px;
+.badge{
+  display:inline-block;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:800;
+  margin-bottom:16px;
 }
 
-.banner h1 {
-    font-size: 42px;
-    margin-bottom: 18px;
+h1{
+  font-size:34px;
+  color:var(--habibi-burgundy-dark);
+  margin-bottom:10px;
+  text-transform:uppercase;
 }
 
-.banner p {
-    font-size: 19px;
+.sub{
+  font-size:17px;
+  line-height:1.5;
+  margin-bottom:22px;
+  color:#000;
 }
 
-.banner a {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 13px 30px;
-    background: white;
-    color: #875a1e;
-    text-decoration: none;
-    font-weight: bold;
+.features{
+  display:grid;
+  gap:12px;
+  margin:22px 0;
 }
 
-.container {
-    width: 84%;
-    margin: auto;
+.feature{
+  background:linear-gradient(90deg,#f7f6f3,#eeece8);
+  border:1px solid var(--habibi-border);
+  padding:14px;
+  border-radius:14px;
+  font-size:17px;
+  font-weight:700;
 }
 
-.section {
-    padding: 55px 0;
+.feature span{
+  color:var(--habibi-burgundy-dark);
 }
 
-.heading {
-    font-size: 27px;
-    color: #a56b20;
-    margin-bottom: 25px;
-    border-bottom: 2px solid #d6a04b;
-    padding-bottom: 12px;
+/* Signup Button */
+.signup-btn{
+  display:inline-block;
+  margin-top:8px;
+  padding:9px 16px;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  text-decoration:none;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:800;
+  border:1px solid var(--habibi-burgundy-dark);
+  transition:.3s;
 }
 
-.welcome p {
-    font-size: 15px;
-    line-height: 1.9;
-    color: #555;
-    text-align: justify;
+.signup-btn:hover{
+  background:var(--habibi-burgundy-dark);
+  transform:scale(1.03);
 }
 
-.forte {
-    background: #f5f1e9;
-    padding: 45px 8%;
+.website-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+  font-size:14px;
+  font-weight:bold;
 }
 
-.forte h2,
-.products h2 {
-    color: #a56b20;
-    font-size: 28px;
-    margin-bottom: 30px;
-    text-align: center;
+.website-row a{
+  text-decoration:none;
 }
 
-.forte-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+.website{
+  color:var(--habibi-burgundy-dark);
 }
 
-.forte-item {
-    background: white;
-    padding: 22px;
-    border-left: 4px solid #bd8229;
-    box-shadow: 0 3px 12px #00000010;
+.whatsapp-small{
+  color:#168a45;
 }
 
-.forte-item span {
-    color: #bd8229;
-    font-weight: bold;
-    margin-right: 8px;
+.cta{
+  display:block;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  padding:17px;
+  border-radius:16px;
+  font-size:20px;
+  font-weight:900;
+  margin-top:22px;
+  box-shadow:0 8px 18px rgba(37,211,102,.35);
+  transition:.3s;
 }
 
-.products {
-    padding: 55px 8%;
-    text-align: center;
+.cta:hover{
+  transform:scale(1.03);
+  background:#1ebe5d;
 }
 
-.products p {
-    line-height: 1.8;
-    color: #555;
+/* Floating Signup Button */
+.floating-signup{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:50;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:8px;
+  font-size:18px;
+  font-weight:900;
+  border:3px solid #fff;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(32,127,104,.35);
+  transition:.3s;
+  text-decoration:none;
+  display:inline-block;
 }
 
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-top: 35px;
+.floating-signup:hover{
+  transform:translateX(-50%) scale(1.08);
+  background:var(--habibi-burgundy-dark);
+  box-shadow:0 12px 25px rgba(32,127,104,.45);
 }
 
-.product-card {
-    border: 1px solid #ddd;
-    background: #fff;
-    transition: 0.3s;
+.trust{
+  margin-top:16px;
+  color:#555;
+  font-size:14px;
+  line-height:1.5;
 }
 
-.product-card:hover {
-    box-shadow: 0 6px 18px #00000020;
-    transform: translateY(-5px);
+.footer{
+  margin-top:18px;
+  font-size:12px;
+  color:#666;
+  line-height:1.5;
 }
 
-.product-image {
-    height: 180px;
-    background: linear-gradient(135deg, #e8d4ae, #b78b52);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 55px;
+.bonus-popup{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.78);
 }
 
-.product-card h3 {
-    padding: 18px 10px;
-    color: #98651e;
-    font-size: 17px;
+.bonus-popup[hidden]{
+  display:none;
 }
 
-.new-products {
-    background: #f7f7f7;
-    padding: 45px 8%;
-    text-align: center;
+.bonus-dialog{
+  position:relative;
+  width:min(100%,420px);
+  padding:34px 24px 28px;
+  border:2px solid var(--habibi-burgundy);
+  border-radius:10px;
+  background:#fff;
+  text-align:center;
+  color:var(--habibi-text);
+  box-shadow:0 18px 60px rgba(0,0,0,.35);
+  animation:popup-enter .24s ease-out;
 }
 
-.new-products h2 {
-    color: #a56b20;
-    margin-bottom: 20px;
+.bonus-close{
+  position:absolute;
+  top:8px;
+  right:12px;
+  border:0;
+  background:transparent;
+  color:var(--habibi-burgundy-dark);
+  font-size:28px;
+  line-height:1;
+  cursor:pointer;
 }
 
-.new-products p {
-    line-height: 1.8;
-    max-width: 950px;
-    margin: auto;
+.bonus-dialog h2{
+  margin-bottom:10px;
+  color:var(--habibi-burgundy-dark);
+  font-size:30px;
 }
 
-footer {
-    background: #252525;
-    color: #ddd;
-    padding: 45px 8% 20px;
+.bonus-dialog p{
+  margin-bottom:22px;
+  color:#455462;
+  line-height:1.5;
 }
 
-.footer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 35px;
+.bonus-claim{
+  display:block;
+  padding:14px 18px;
+  border-radius:8px;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  font-size:17px;
+  font-weight:800;
+  text-decoration:none;
 }
 
-footer h3 {
-    color: #e3aa51;
-    margin-bottom: 20px;
-    font-size: 19px;
+.bonus-claim:hover{
+  background:var(--habibi-burgundy-dark);
 }
 
-footer p, footer a {
-    color: #ccc;
-    font-size: 14px;
-    line-height: 2;
-    text-decoration: none;
+@keyframes popup-enter{
+  from{opacity:0;transform:translateY(10px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-footer a:hover {
-    color: #e3aa51;
+@media(prefers-reduced-motion:reduce){
+  .bonus-dialog{animation:none}
 }
 
-.copyright {
-    text-align: center;
-    border-top: 1px solid #555;
-    margin-top: 35px;
-    padding-top: 20px;
-    font-size: 13px;
+@media(max-width:768px){
+  .container{
+    flex-direction:column-reverse;
+  }
+
+  .demo,
+  .right{
+    width:100%;
+  }
+
+  iframe{
+    height:500px;
+  }
+
+  .right{
+    padding:20px;
+  }
 }
 
-@media(max-width: 750px) {
-    .header {
-        justify-content: center;
-        gap: 20px;
-    }
+@media(max-width:480px){
+  h1{
+    font-size:28px;
+  }
 
-    nav {
-        text-align: center;
-        line-height: 3;
-    }
+  .sub{
+    font-size:16px;
+  }
 
-    nav a {
-        padding: 8px;
-    }
+  .feature{
+    font-size:16px;
+    padding:12px;
+  }
 
-    .banner h1 {
-        font-size: 30px;
-    }
+  .signup-btn{
+    font-size:14px;
+    padding:8px 13px;
+  }
 
-    .container {
-        width: 90%;
-    }
+  .cta{
+    font-size:18px;
+    padding:15px;
+  }
 
-    .forte-grid,
-    .product-grid,
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
+  .website-row{
+    flex-direction:column;
+    gap:8px;
+  }
 }
 </style>
+
 </head>
 
 <body>
 
-<div class="topbar">
-    Call Us: +91-9827319991
+<div class="bonus-popup" id="bonusPopup" role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
+  <div class="bonus-dialog">
+    <button class="bonus-close" id="bonusClose" type="button" aria-label="Close bonus popup">&times;</button>
+    <h2 id="bonusTitle">Bonus Offer</h2>
+    <p>10% Deposit Bonus<br>15% Losing Bonus<br>3% Referral Bonus</p>
+    <a class="bonus-claim" href="https://skycric.com/clk?src=SuYOMFFpOu">Sign Up with Habibi247</a>
+  </div>
 </div>
-
-<header class="header">
-    <div class="logo">
-        DEEPAK TRADING
-        <small>COMPANY</small>
-    </div>
-
-    <nav>
-        <a href="#home" class="active">HOME</a>
-        <a href="#about">COMPANY PROFILE</a>
-        <a href="#products">PRODUCT</a>
-        <a href="#contact">CONTACT</a>
-    </nav>
-</header>
-
-<section class="banner" id="home">
-    <div>
-        <h1>Welcome to Deepak Trading</h1>
-        <p>Quality Wooden Ice Cream Sticks & Spoons</p>
-        <a href="#products">EXPLORE PRODUCTS</a>
-    </div>
-</section>
 
 <div class="container">
-    <section class="section welcome" id="about">
-        <h2 class="heading">Welcome to Deepak Trading</h2>
 
-        <p>
-        We, Deepak Trading Company, are renowned exporter, importer,
-        trader, supplier, wholesaler and distributor of Wooden Ice Cream
-        Stick - Bulk Pack, Wooden Ice Cream Spoon - Bundle Pack
-        (Popular Wood), Wooden Ice Cream Stick - Bundle Pack
-        (Flat Edge), Wooden Ice Cream Stick - Bundle Pack
-        (Round Edge), and other products.
-        </p>
+  <div class="demo">
+    <a href="https://skycric.com/clk?src=SuYOMFFpOu" target="_blank" rel="noopener noreferrer" class="floating-signup">SIGN UP WITH HABIBI247</a>
+    <iframe src="https://skycric.com/clk?src=SuYOMFFpOu"></iframe>
+  </div>
 
-        <br>
+  <div class="right">
+    <div class="box">
 
-        <p>
-        Our products are made with finest grade material such as wood.
-        The material is handled hygienically to maintain quality and
-        customer satisfaction. Our products are manufactured by
-        reliable vendors who hold rich experience in their domain.
-        </p>
+  <div class="badge">HABIBI247</div>
 
-        <br>
+  <h1>Get Your ID Now</h1>
 
-        <p>
-        We store our procured and ready stock in a spacious warehouse
-        fitted with material handling equipment. Our company is built
-        on the foundation of goodwill and trust.
-        </p>
-    </section>
+  <p class="sub">
+    Fast auto website service with easy deposit support.
+    New users can start quickly through WhatsApp.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      Minimum Deposit: <span>₹100 Only</span>
+    </div>
+
+    <div class="feature">
+      Welcome Bonus: <span>10%</span>
+    </div>
+
+    <div class="feature">
+      Habibi247 Signup:
+      <a
+        class="signup-btn"
+        href="https://skycric.com/clk?src=SuYOMFFpOu"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Sign Up with Habibi247
+      </a>
+    </div>
+
+    <div class="feature">
+      Quick Help:
+      <span>Deposit &amp; Withdrawal Support</span>
+    </div>
+
+  </div>
+
+  <div class="website-row">
+
+    <a
+      class="website"
+      href="https://skycric.com/clk?src=SuYOMFFpOu"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🌐 https://skycric.com/clk?src=SuYOMFFpOu
+    </a>
+
+    <a
+      class="whatsapp-small"
+      href="https://wa.me/+447715596767"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      💬 WhatsApp
+    </a>
+
+  </div>
+
+  <a
+    class="cta"
+    href="https://wa.me/+447715596767?text=Hello%20I%20want%20new%20Skycric%20ID"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    📲 WhatsApp Now
+  </a>
+
+  <p class="trust">
+    ✅ Trusted Skycric Support<br>
+    ✅ Simple Process<br>
+    ✅ Fast Response
+  </p>
+
+  <div class="footer">
+    18+ Only | Play Responsibly | Follow Your Local Laws | T&amp;C Apply
+  </div>
+
 </div>
 
-<section class="forte">
-    <h2>Our Forte</h2>
+  </div>
 
-    <div class="forte-grid">
-        <div class="forte-item">
-            <span>✓</span> Convenient monetary transactions
-        </div>
+</div>
 
-        <div class="forte-item">
-            <span>✓</span> Industry leading prices
-        </div>
+<script>
+const bonusPopup = document.getElementById('bonusPopup');
+const bonusClose = document.getElementById('bonusClose');
 
-        <div class="forte-item">
-            <span>✓</span> Ethical business policies
-        </div>
+function closeBonusPopup(){
+  bonusPopup.hidden = true;
+}
 
-        <div class="forte-item">
-            <span>✓</span> Qualitative & customized offerings
-        </div>
-
-        <div class="forte-item">
-            <span>✓</span> Quality adherence
-        </div>
-
-        <div class="forte-item">
-            <span>✓</span> Widespread distribution network
-        </div>
-    </div>
-</section>
-
-<section class="products" id="products">
-    <h2>Our Products</h2>
-    <p>Offering a perfectly manufactured range of quality products.</p>
-
-    <div class="product-grid">
-
-        <div class="product-card">
-            <div class="product-image">🍦</div>
-            <h3>Wooden Ice Cream Sticks</h3>
-        </div>
-
-        <div class="product-card">
-            <div class="product-image">🥄</div>
-            <h3>Wooden Ice Cream Spoons</h3>
-        </div>
-
-        <div class="product-card">
-            <div class="product-image">🍨</div>
-            <h3>Round Edge Ice Cream Sticks</h3>
-        </div>
-
-        <div class="product-card">
-            <div class="product-image">📦</div>
-            <h3>Flat Edge Wooden Sticks</h3>
-        </div>
-
-        <div class="product-card">
-            <div class="product-image">🍥</div>
-            <h3>Rolled Sugar Cone</h3>
-        </div>
-
-        <div class="product-card">
-            <div class="product-image">🥡</div>
-            <h3>Ice Cream Sleeves</h3>
-        </div>
-
-    </div>
-</section>
-
-<section class="new-products">
-    <h2>New Products</h2>
-
-    <p>
-    After the success in imported Ice Cream Sticks and Spoons,
-    we take pride in introducing our new products: Rolled Sugar Cone,
-    made in hygienic conditions with premium ingredients, and Ice Cream
-    Sleeves made with food-grade premium quality aluminized paper.
-    We offer quality products at reasonable prices.
-    </p>
-</section>
-
-<footer id="contact">
-
-    <div class="footer-grid">
-
-        <div>
-            <h3>Deepak Trading</h3>
-            <p>
-            Your trusted partner for wooden ice cream sticks,
-            spoons and other quality products.
-            </p>
-        </div>
-
-        <div>
-            <h3>Site Map</h3>
-            <p><a href="#home">Home</a></p>
-            <p><a href="#about">Company Profile</a></p>
-            <p><a href="#products">Products</a></p>
-            <p><a href="#contact">Contact</a></p>
-        </div>
-
-        <div>
-            <h3>Company Owner</h3>
-            <p>Director: Mr. Ravi Khatwani</p>
-            <p>Mobile: +91-9827319991</p>
-            <p>Email: in@deepaktrading.com</p>
-
-            <br>
-
-            <h3>Our Location</h3>
-            <p>31, Palsikar Colony</p>
-            <p>Indore (M.P.) - 452004, India</p>
-            <p>Telefax: +91-731-4084512</p>
-        </div>
-
-    </div>
-
-    <div class="copyright">
-        © 2026 Deepak Trading Company. All Rights Reserved.
-    </div>
-
-</footer>
+bonusClose.addEventListener('click', closeBonusPopup);
+bonusPopup.addEventListener('click', (event) => {
+  if(event.target === bonusPopup) closeBonusPopup();
+});
+document.addEventListener('keydown', (event) => {
+  if(event.key === 'Escape') closeBonusPopup();
+});
+</script>
 
 </body>
 </html>
